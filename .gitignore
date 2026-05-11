@@ -9,3 +9,17 @@ target
 .env.production
 .env.prod
 !env.example
+*.db
+*.db-shm
+*.db-wal
+apps/casts/casts.db
+apps/auth/auth.db
+*.log
+*.tmp
+*.cache
+*.tsbuildinfo
+*.zip
+*.tar.gz
+*.tgz
+*.bak
+*.backup

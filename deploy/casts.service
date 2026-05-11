@@ -1,0 +1,14 @@
+[Unit]
+Description=Monologue Casts Service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/monologue/casts
+EnvironmentFile=/opt/monologue/casts/.env
+ExecStart=/opt/monologue/casts/monologue-casts
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

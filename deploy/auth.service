@@ -1,0 +1,14 @@
+[Unit]
+Description=Monologue Auth Service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/monologue/auth
+EnvironmentFile=/opt/monologue/auth/.env
+ExecStart=/opt/monologue/auth/monologue-auth
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

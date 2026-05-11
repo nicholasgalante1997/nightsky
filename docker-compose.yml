@@ -1,0 +1,82 @@
+name: monologue
+
+services:
+  auth:
+    build:
+      context: ./apps/auth
+      dockerfile: Dockerfile
+    environment:
+      MONOLOGUE_USERNAME: ${MONOLOGUE_USERNAME}
+      MONOLOGUE_PASSWORD_HASH: ${MONOLOGUE_PASSWORD_HASH}
+      MONOLOGUE_JWT_SECRET: ${MONOLOGUE_JWT_SECRET}
+      MONOLOGUE_JWT_TTL_DAYS: ${MONOLOGUE_JWT_TTL_DAYS:-30}
+      MONOLOGUE_AUTH_DB_PATH: /data/auth.db
+      MONOLOGUE_AUTH_PORT: "4241"
+      MONOLOGUE_AUTH_HOST: "0.0.0.0"
+      RUST_LOG: info
+    volumes:
+      - auth_data:/data
+    networks:
+      - internal
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4241/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  casts:
+    build:
+      context: ./apps/casts
+      dockerfile: Dockerfile
+    environment:
+      MONOLOGUE_CASTS_DB_PATH: /data/casts.db
+      MONOLOGUE_CASTS_PORT: "4242"
+      MONOLOGUE_CASTS_HOST: "0.0.0.0"
+      RUST_LOG: info
+    volumes:
+      - casts_data:/data
+    networks:
+      - internal
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4242/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      MONOLOGUE_JWT_SECRET: ${MONOLOGUE_JWT_SECRET}
+      MONOLOGUE_AUTH_URL: http://auth:4241
+      MONOLOGUE_CASTS_URL: http://casts:4242
+      MONOLOGUE_WEB_PORT: "4243"
+      MONOLOGUE_WEB_HOST: "0.0.0.0"
+      MONOLOGUE_STATIC_DIR: /app/dist
+      NODE_ENV: production
+    ports:
+      - "4243:4243"
+    networks:
+      - internal
+    depends_on:
+      auth:
+        condition: service_healthy
+      casts:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4243/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  auth_data:
+  casts_data:
+
+networks:
+  internal:
+    driver: bridge

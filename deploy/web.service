@@ -1,0 +1,14 @@
+[Unit]
+Description=Monologue Web / BFF
+After=network.target monologue-auth.service monologue-casts.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/monologue/web
+EnvironmentFile=/opt/monologue/web/.env
+ExecStart=/usr/local/bin/bun src/server/index.ts
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
