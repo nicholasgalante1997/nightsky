@@ -1,13 +1,20 @@
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Serialize, sqlx::FromRow)]
+#[derive(Debug, Serialize)]
 pub struct Cast {
     pub id: String,
     pub body: String,
     pub chars: i64,
+    pub tags: Vec<String>,
     pub created_at: String,
     pub edited_at: Option<String>,
     pub pinned: bool,
+}
+
+#[derive(Debug, Serialize)]
+pub struct CastsPage {
+    pub casts: Vec<Cast>,
+    pub next_cursor: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
