@@ -1,0 +1,81 @@
+/* Twitter dark mode design tokens */
+
+:root {
+  /* Primitives */
+  --tw-black:       #000000;
+  --tw-gray-950:    #0a0d12;
+  --tw-gray-900:    #16181c;
+  --tw-gray-800:    #202327;
+  --tw-gray-700:    #2f3336;
+  --tw-gray-500:    #536471;
+  --tw-gray-400:    #71767b;
+  --tw-gray-100:    #e7e9ea;
+  --tw-blue:        #1d9bf0;
+  --tw-blue-hover:  #1a8cd8;
+  --tw-red:         #f4212e;
+  --tw-green:       #00ba7c;
+  --tw-yellow:      #ffd400;
+  --tw-white:       #ffffff;
+
+  /* Background layers */
+  --bg-base:     var(--tw-black);
+  --bg-surface:  var(--tw-gray-900);
+  --bg-elevated: var(--tw-gray-800);
+  --bg-overlay:  var(--tw-gray-700);
+
+  /* Accents */
+  --accent-primary:      var(--tw-blue);
+  --accent-primary-dim:  rgba(29, 155, 240, 0.1);
+  --accent-primary-glow: rgba(29, 155, 240, 0.2);
+  --accent-hover:        var(--tw-red);
+  --accent-hover-glow:   rgba(244, 33, 46, 0.1);
+  --accent-secondary:    var(--tw-green);
+  --accent-warning:      var(--tw-yellow);
+  --accent-danger:       var(--tw-red);
+
+  /* Text */
+  --text-primary:   var(--tw-gray-100);
+  --text-secondary: var(--tw-gray-400);
+  --text-muted:     var(--tw-gray-500);
+  --text-heading:   var(--tw-white);
+  --text-danger:    var(--tw-red);
+
+  /* Border */
+  --border-subtle:  var(--tw-gray-700);
+  --border-default: var(--tw-gray-700);
+  --border-focus:   var(--tw-blue);
+  --border-hover:   var(--tw-gray-400);
+
+  /* Typography — match Twitter's system stack */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+
+  --text-xs:   0.6875rem; /* 11px */
+  --text-sm:   0.9375rem; /* 15px */
+  --text-base: 0.9375rem; /* 15px — Twitter's base */
+  --text-lg:   1.0625rem; /* 17px */
+  --text-xl:   1.25rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Radius */
+  --radius-sm:   4px;
+  --radius-md:   4px;
+  --radius-lg:   8px;
+  --radius-xl:   12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-glow-primary: 0 0 0 2px var(--accent-primary-glow);
+
+  /* Transitions */
+  --transition-fast: 200ms ease;
+  --transition-base: 300ms ease;
+}
