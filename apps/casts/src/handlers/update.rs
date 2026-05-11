@@ -9,14 +9,14 @@ pub async fn update_cast(
     id: web::Path<String>,
     body: web::Json<UpdateCast>,
 ) -> Result<HttpResponse, AppError> {
-    if body.body.is_empty() || body.body.len() > 500 {
-        return Err(AppError::BadRequest("body must be 1–500 chars".into()));
+    if body.body.is_empty() {
+        return Err(AppError::BadRequest("body must not be empty".into()));
     }
 
     let edited_at = OffsetDateTime::now_utc()
         .format(&time::format_description::well_known::Rfc3339)
         .map_err(|e| AppError::Internal(e.into()))?;
-    let chars = i64::try_from(body.body.len()).expect("validated ≤500");
+    let chars = i64::try_from(body.body.len()).unwrap_or(i64::MAX);
 
     let result = sqlx::query(
         "UPDATE casts SET body = ?, chars = ?, edited_at = ? WHERE id = ? AND deleted = 0",

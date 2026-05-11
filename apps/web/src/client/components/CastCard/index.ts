@@ -1,1 +1,2 @@
-export { CastCard } from './CastCard';
+export { CastCard } from './Component';
+

@@ -420,7 +420,7 @@ button:disabled {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--tw-gray-700);
+  background: linear-gradient(135deg, #1d9bf0 0%, #0e4b7a 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -429,6 +429,7 @@ button:disabled {
   color: var(--tw-white);
   user-select: none;
   flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 .cast-card[data-pinned='true'] .cast-card__avatar-circle {
@@ -452,6 +453,8 @@ button:disabled {
   outline: none;
   min-height: 80px;
   padding-top: 12px;
+  overflow: hidden;
+  transition: height 0.1s ease;
 }
 
 .compose__textarea::placeholder {
@@ -468,13 +471,10 @@ button:disabled {
   margin-top: 4px;
 }
 
-.compose__counter {
-  font-size: var(--text-sm);
+.compose__hint {
+  font-size: var(--text-xs);
   color: var(--text-muted);
-}
-
-.compose__counter--over {
-  color: var(--text-danger);
+  opacity: 0.7;
 }
 
 .compose__submit {
@@ -500,16 +500,57 @@ button:disabled {
   flex-direction: column;
 }
 
-.stream__status,
-.stream__empty {
+.stream__status {
   font-size: var(--text-sm);
   color: var(--text-muted);
   padding: 48px 16px;
   text-align: center;
 }
 
+.stream__empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 24px;
+  gap: 6px;
+}
+
+.stream__empty-icon {
+  width: 36px;
+  height: 36px;
+  color: var(--text-muted);
+  opacity: 0.4;
+  margin-bottom: 8px;
+}
+
+.stream__empty-title {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--text-heading);
+}
+
+.stream__empty-body {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 280px;
+  line-height: 1.5;
+}
+
 .stream__sentinel {
   height: 1px;
+}
+
+@keyframes cast-appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ── Cast card (tweet style) ─────────────────────────────── */
@@ -521,19 +562,22 @@ button:disabled {
   border-bottom: 1px solid var(--border-subtle);
   background: transparent;
   border-radius: 0;
-  transition: background-color var(--transition-fast);
+  transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
   outline: none;
   cursor: default;
   text-align: left;
   width: 100%;
+  animation: cast-appear 0.15s ease both;
 }
 
 .cast-card:hover {
-  background: rgba(231, 233, 234, 0.03);
+  background: rgba(231, 233, 234, 0.05);
+  box-shadow: inset 2px 0 0 var(--accent-primary);
 }
 
 .cast-card:focus-visible {
   background: rgba(29, 155, 240, 0.06);
+  box-shadow: inset 2px 0 0 var(--accent-primary);
 }
 
 .cast-card[data-pinned='true'] {

@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router';
 
-export function SidebarNav() {
+export function SidebarNavView() {
   return (
     <nav className="sidebar-nav">
       <div className="sidebar-nav__logo">

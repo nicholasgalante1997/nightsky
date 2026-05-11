@@ -1,1 +1,2 @@
-export { Stream } from './Stream';
+export { Stream } from './Component';
+
