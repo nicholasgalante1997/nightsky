@@ -1,14 +1,16 @@
 import { join } from 'path';
 import { requireAuth } from './middleware/auth';
 import { handleLogin, handleLogout } from './routes/auth';
+import { proxyCasts } from './routes/casts';
 
 const PORT = Number(process.env['MONOLOGUE_WEB_PORT'] ?? 4243);
+const HOSTNAME = process.env['MONOLOGUE_WEB_HOST'] ?? '127.0.0.1';
 const STATIC_DIR = process.env['MONOLOGUE_STATIC_DIR'] ?? join(import.meta.dir, '../../dist');
 const IS_PROD = process.env['NODE_ENV'] === 'production';
 
 Bun.serve({
   port: PORT,
-  hostname: '127.0.0.1',
+  hostname: HOSTNAME,
 
   async fetch(req) {
     const url = new URL(req.url);
@@ -26,6 +28,12 @@ Bun.serve({
       const authed = await requireAuth(req);
       if (authed instanceof Response) return authed;
       return handleLogout(req, authed.jti);
+    }
+
+    if (pathname.startsWith('/api/casts')) {
+      const authed = await requireAuth(req);
+      if (authed instanceof Response) return authed;
+      return proxyCasts(req);
     }
 
     if (pathname.startsWith('/api/')) {
@@ -49,4 +57,4 @@ Bun.serve({
   }
 });
 
-console.log(`BFF listening on http://127.0.0.1:${PORT}`);
+console.log(`BFF listening on http://${HOSTNAME}:${PORT}`);
