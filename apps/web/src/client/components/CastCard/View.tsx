@@ -1,14 +1,7 @@
-import { useState } from 'react';
 import { Link } from 'react-router';
-import { useQueryClient } from '@tanstack/react-query';
 
-import { type Cast, deleteCast, pinCast } from '../../api/casts';
 import { relativeTime } from '../../utils/time';
-
-interface Props {
-  cast: Cast;
-  onTagClick?: (tag: string) => void;
-}
+import type { CastCardViewProps } from './types';
 
 function IconEdit() {
   return (
@@ -46,25 +39,7 @@ function IconPinSmall() {
   );
 }
 
-export function CastCard({ cast, onTagClick }: Props) {
-  const [optimisticPinned, setOptimisticPinned] = useState(cast.pinned);
-  const queryClient = useQueryClient();
-
-  async function handleDelete() {
-    await deleteCast(cast.id);
-    queryClient.invalidateQueries({ queryKey: ['casts'] });
-  }
-
-  async function handlePin() {
-    setOptimisticPinned((p) => !p);
-    try {
-      await pinCast(cast.id);
-      queryClient.invalidateQueries({ queryKey: ['casts'] });
-    } catch {
-      setOptimisticPinned(cast.pinned);
-    }
-  }
-
+export function CastCardView({ cast, optimisticPinned, onTagClick, onPin, onDelete }: CastCardViewProps) {
   return (
     <article
       className="cast-card"
@@ -116,14 +91,14 @@ export function CastCard({ cast, onTagClick }: Props) {
           </Link>
           <button
             className={`cast-card__action${optimisticPinned ? ' cast-card__action--pinned' : ''}`}
-            onClick={handlePin}
+            onClick={onPin}
             title={optimisticPinned ? 'Unpin' : 'Pin'}
           >
             <IconPin filled={optimisticPinned} />
           </button>
           <button
             className="cast-card__action cast-card__action--danger"
-            onClick={handleDelete}
+            onClick={onDelete}
             title="Delete"
           >
             <IconTrash />

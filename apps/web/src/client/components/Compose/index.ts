@@ -1,1 +1,2 @@
-export { Compose } from './Compose';
+export { Compose } from './Component';
+
