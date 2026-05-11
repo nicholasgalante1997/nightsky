@@ -2,6 +2,7 @@ use std::env;
 
 #[derive(Clone, Debug)]
 pub struct Config {
+    pub host: String,
     pub port: u16,
     pub db_path: String,
     pub username: String,
@@ -13,6 +14,7 @@ pub struct Config {
 impl Config {
     pub fn from_env() -> anyhow::Result<Self> {
         Ok(Self {
+            host: env::var("MONOLOGUE_AUTH_HOST").unwrap_or_else(|_| "127.0.0.1".into()),
             port: env::var("MONOLOGUE_AUTH_PORT")
                 .unwrap_or_else(|_| "4241".into())
                 .parse()?,

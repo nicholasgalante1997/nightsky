@@ -25,6 +25,7 @@ async fn main() -> anyhow::Result<()> {
     let cfg  = config::Config::from_env()?;
     let db   = web::Data::new(db::Db::connect(&cfg.db_path).await?);
     let port = cfg.port;
+    let host = cfg.host.clone();
     let cfg  = web::Data::new(cfg);
 
     HttpServer::new(move || {
@@ -36,7 +37,7 @@ async fn main() -> anyhow::Result<()> {
             .service(handlers::logout::logout)
             .service(handlers::sessions::get_session)
     })
-    .bind(("127.0.0.1", port))?
+    .bind((host.as_str(), port))?
     .run()
     .await?;
 

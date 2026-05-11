@@ -6,3 +6,7 @@ run = "cargo build --release"
 
 [tasks.check]
 run = "cargo clippy -- -W clippy::pedantic"
+
+[tasks.gen-hash]
+run = "cargo run --bin gen_hash"
+description = "Generate a bcrypt hash for MONOLOGUE_PASSWORD_HASH in .env"
