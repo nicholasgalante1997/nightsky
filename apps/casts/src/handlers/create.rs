@@ -16,12 +16,12 @@ pub async fn create_cast(
     db: web::Data<Db>,
     body: web::Json<CreateCast>,
 ) -> Result<HttpResponse, AppError> {
-    if body.body.is_empty() || body.body.len() > 500 {
-        return Err(AppError::BadRequest("body must be 1–500 chars".into()));
+    if body.body.is_empty() {
+        return Err(AppError::BadRequest("body must not be empty".into()));
     }
 
     let id = nanoid!();
-    let chars = i64::try_from(body.body.len()).expect("validated ≤500");
+    let chars = i64::try_from(body.body.len()).unwrap_or(i64::MAX);
     let created_at = OffsetDateTime::now_utc()
         .format(&time::format_description::well_known::Rfc3339)
         .map_err(|e| AppError::Internal(e.into()))?;
